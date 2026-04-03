@@ -40,6 +40,7 @@ class VRSceneRenderSubmitterUISettings:
     frame_list: str = field(default="", metadata={"sticky": True})
 
     # V-Ray Standalone Render Options
+    enable_vray_standalone_export: bool = field(default=False, metadata={"sticky": True})
     vrscene_render_region_columns: int = field(default=2, metadata={"sticky": True})
     vrscene_render_region_rows: int = field(default=2, metadata={"sticky": True})
     vrscene_create_movie: bool = field(default=False, metadata={"sticky": True})

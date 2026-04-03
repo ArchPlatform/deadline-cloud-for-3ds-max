@@ -263,6 +263,7 @@ class VRayStandaloneSettingsWidget(QWidget):
         else:
             self.radio_farm_export.setChecked(True)
 
+        self.enable_vray_export_checkbox.setChecked(settings.enable_vray_standalone_export)
         # Set export animation mode
         index = self.export_animation_combo.findData(settings.export_animation_mode)
         if index >= 0:
@@ -334,6 +335,8 @@ class VRayStandaloneSettingsWidget(QWidget):
             from vrscene_settings import VRSceneRenderSubmitterUISettings
 
             settings = VRSceneRenderSubmitterUISettings()
+        
+        settings.enable_vray_standalone_export = self.enable_vray_export_checkbox.isChecked()
 
         # Export settings
         settings.export_mode = 1 if self.radio_local_export.isChecked() else 2
