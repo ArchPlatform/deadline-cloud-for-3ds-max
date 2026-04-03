@@ -42,6 +42,10 @@ pre-install-commands = [
 ]
 
 [[envs.integ-ci.matrix]]
+max = ["2023"]
+python = ["3.10"]
+
+[[envs.integ-ci.matrix]]
 max = ["2024"]
 python = ["3.10"]
 
