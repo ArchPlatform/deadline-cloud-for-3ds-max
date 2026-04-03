@@ -33,8 +33,15 @@ def main():
             print(f"Warning: Failed to parse path mapping rules: {e}")
     else:
         print(f"Warning: Path mapping rules file not found: {rules_file}")
-
-    vray_cmd = normalize_path(r"{{Param.VRayExecutable}}")
+    
+    vray_cmd = normalize_path(os.environ.get("VRAY_EXECUTABLE", ""))
+    if vray_cmd:
+        print(f"Using V-Ray executable from VRAY_EXECUTABLE environment variable: {vray_cmd}")
+        if not os.path.exists(vray_cmd):
+            raise FileNotFoundError(f"'{vray_cmd}' does not exist!")
+    else:
+        vray_cmd = normalize_path(r"{{Param.VRayExecutable}}")
+    
     scene_file = normalize_path(r"{{Param.VRSceneOutputPath}}")
     output_dir = normalize_path(r"{{Param.OutputDir}}")
     output_filename = r"{{Param.OutputFileName}}"
